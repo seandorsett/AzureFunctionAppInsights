@@ -104,25 +104,25 @@ Open a new terminal and test the function with curl or a web browser:
 
 **Basic test:**
 ```bash
-curl "http://localhost:7071/api/LoggingFunction?code=YOUR_FUNCTION_KEY"
+curl "http://localhost:7071/api/LoggingFunction"
 ```
 
 **Test with name parameter:**
 ```bash
-curl "http://localhost:7071/api/LoggingFunction?name=John&code=YOUR_FUNCTION_KEY"
+curl "http://localhost:7071/api/LoggingFunction?name=John"
 ```
 
 **Test error logging:**
 ```bash
-curl "http://localhost:7071/api/LoggingFunction?name=error&code=YOUR_FUNCTION_KEY"
+curl "http://localhost:7071/api/LoggingFunction?name=error"
 ```
 
 **Test critical logging:**
 ```bash
-curl "http://localhost:7071/api/LoggingFunction?name=critical&code=YOUR_FUNCTION_KEY"
+curl "http://localhost:7071/api/LoggingFunction?name=critical"
 ```
 
-**Note:** When running locally with `AuthorizationLevel.Function`, the function key requirement is typically relaxed, but you may need to include it depending on your configuration.
+**Note:** When running locally, authentication is typically disabled, so no function key is required. In production on Azure, you'll need to include the function key in the URL.
 
 ### Step 5: Observe the Logs
 
